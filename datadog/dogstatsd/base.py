@@ -395,6 +395,8 @@ class DogStatsd(object):
         telemetry_host = os.environ.get("DD_TELEMETRY_HOST", telemetry_host)
         telemetry_port = os.environ.get("DD_TELEMETRY_PORT", telemetry_port) or port
 
+        socket_path = os.environ.get("DD_DOGSTATSD_SOCKET", socket_path)
+
         # Check enabled
         if os.environ.get("DD_DOGSTATSD_DISABLE") not in {"True", "true", "yes", "1"}:
             self._enabled = True
