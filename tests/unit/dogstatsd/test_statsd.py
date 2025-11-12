@@ -311,6 +311,22 @@ class TestDogStatsd(unittest.TestCase):
         # Assert
         self.assertEqual(dogstatsd.host, "myenvvarhost")
         self.assertEqual(dogstatsd.port, 4321)
+        self.assertEqual(dogstatsd.socket_path, None)
+
+    def test_dogstatsd_initialization_with_socket_env_var(self):
+        """
+        Dogstatsd can retrieve its config from env vars when
+        not provided in constructor.
+        """
+        # Setup
+        with preserve_environment_variable('DD_DOGSTATSD_SOCKET'):
+            os.environ['DD_DOGSTATSD_SOCKET'] = '/fake/uds/socket/path'
+            dogstatsd = DogStatsd()
+
+        # Assert
+        self.assertEqual(dogstatsd.host, None)
+        self.assertEqual(dogstatsd.port, None)
+        self.assertEqual(dogstatsd.socket_path, "/fake/uds/socket/path")
 
     def test_initialization_closes_socket(self):
         statsd.socket = FakeSocket()
